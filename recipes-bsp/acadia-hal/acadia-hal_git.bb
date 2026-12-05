@@ -5,13 +5,11 @@ LICENSE = "MIT"
 # Upstream is MIT-licensed; BitBake uses the common MIT license text.  BitBake
 # requires a LIC_FILES_CHKSUM entry (issue #34).  We point at the
 # recipe file itself, which is always present, and use a literal
-# md5.  The reviewed security.md policy is used as the stable local
-# checksum source until upstream publishes a real LICENSE file.
+# md5.
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
 SRC_URI = " \
     git://github.com/soccentric-acadia/Acadia-HAL.git;protocol=https;branch=master \
-    file://security.md \
 "
 # Pin the private upstream to avoid AUTOREV parse-time network lookups.
 # T-P05 (P-O02): moved to the single develop pin — the old master pin
@@ -87,11 +85,6 @@ do_install() {
     find ${S}/src -name "*.h" -o -name "*.hpp" | while read f; do
         install -m 0644 "$f" ${D}${includedir}/${PN}/
     done
-
-    # Issue #47: install the security policy doc into /usr/share/doc
-    # so an operator reading 'dpkg -L acadia-hal' (or rpm -ql) sees it.
-    install -d ${D}${docdir}/${PN}
-    install -m 0644 ${WORKDIR}/security.md ${D}${docdir}/${PN}/security.md
 }
 
 # Unversioned .so files: upstream produces no versioned .so names.
@@ -110,8 +103,7 @@ FILES:${PN}-dev  = "${includedir} ${libdir}/cmake ${libdir}/pkgconfig ${datadir}
 # unversioned .so as a deliberate consequence of upstream layout.
 INSANE_SKIP:${PN} += "dev-so"
 
-# Issue #47: security policy.  See files/security.md (installed to
-# /usr/share/doc/acadia-hal/security.md by the do_install step below).
+# Issue #47: security posture.
 # The HAL ships no setuid binaries and no file capabilities — neither
 # the recipe nor the systemd units add them.  Future contributors must
 # NOT add chmod u+s, setcap, or AmbientCapabilities without review.
