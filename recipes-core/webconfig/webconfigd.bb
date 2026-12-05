@@ -6,12 +6,12 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 PV = "0.1.0+git${SRCPV}"
 # Follow the upstream repository's default branch.
-SRC_URI = "git://github.com/soccentric-acadia/Acadia-Configuration.git;protocol=https;branch=develop"
+SRC_URI = "git://github.com/soccentric-acadia/Acadia-Configuration.git;protocol=https;branch=master"
 # T-P20..T-P29: command kinds, rollouts, uploads, status, telemetry, LEDs,
 # camera, rsyslog forwarding (see Task/integration-production.md).
 # (full sha in the release manifest, P-O02). NOTE: keep comments on
 # their own line — BitBake cannot parse trailing '#' after an assignment.
-SRCREV = "1063cace0cb1a723c894a04b52bc0e113d14a881"
+SRCREV = "68f5ce69989a8ebea3f48feb723d9766d80740f7"
 S = "${WORKDIR}/git"
 B = "${S}"
 

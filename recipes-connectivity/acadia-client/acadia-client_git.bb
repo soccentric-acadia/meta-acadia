@@ -17,8 +17,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 # 'git://git@github.com/...;user=git' also worked but displayed a misleading
 # fetch URL; the explicit ;user=git parameter is the clean spelling (issue #35).
 SRC_URI = " \
-    git://github.com/soccentric-acadia/Acadia-Client.git;protocol=https;branch=develop;name=client;destsuffix=git \
-    git://github.com/soccentric-acadia/Acadia-HAL.git;protocol=https;branch=develop;name=hal;destsuffix=Acadia-HAL \
+    git://github.com/soccentric-acadia/Acadia-Client.git;protocol=https;branch=master;name=client;destsuffix=git \
+    git://github.com/soccentric-acadia/Acadia-HAL.git;protocol=https;branch=master;name=hal;destsuffix=Acadia-HAL \
     file://acadia-client.service \
 "
 
@@ -28,12 +28,12 @@ SRC_URI = " \
 # (statement-use-after-free fixes, watchdog join, per-process test spools).
 # OS-072: 6bf0411 fixes the fmt formatting of std::atomic / toml::key that
 # broke the aarch64 cross-compile.
-SRCREV_client = "6bf04119c826a3c276f9323d2b1361bfd65bd017"
+SRCREV_client = "3d984bd8ff801e8d91ce3c644e9e3b574398147d"
 #
 # The embedded HAL sibling pins the SAME Acadia-HAL revision as
 # acadia-hal_git.bb (T-P05: one HAL revision per build) — develop HEAD,
 # which now exists as a standalone recipe pin too (OS-034 resolved).
-SRCREV_hal = "f6fb89e7d6325aad2d8c97db6bf44b02c3bd8987"
+SRCREV_hal = "839b1ea3883c8057bdc4d1e2fa96d65eee55d2ac"
 
 # Required when multiple SCM fetchers are used (client + embedded HAL).
 SRCREV_FORMAT = "client_hal"
