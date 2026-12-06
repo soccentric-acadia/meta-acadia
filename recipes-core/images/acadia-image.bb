@@ -69,25 +69,13 @@ IMAGE_INSTALL:append = " \
     rpi5-connectivity iw rfkill bluez5-dev \
 "
 
-# WebConfig application: the recipe fetches and builds Acadia-Configuration,
-# then installs its daemon, UI, schemas, and board manifest.
-IMAGE_INSTALL:append = " webconfigd webconfig-static webconfig-schemas webconfig-manifest"
+# WebConfig and Instrumentation are added by acadia-image-production.
 # P-A10/OS-071: optional fleet HQ CA + config-signing key (empty package
 # unless ACADIA_HQ_CA_FILE / ACADIA_HQ_CONFIG_PUBKEY_FILE are set).
 IMAGE_INSTALL:append = " acadia-hq-trust"
 
-# Instrumentation: the recipe fetches and builds Acadia-Instrumentation, then
-# installs the istate hub and its nine spokes. Its INSTR_BOARD mapping (and
-# the descriptor set it ships) only covers raspberrypi4-64 and raspberrypi5
-# — every other Acadia MACHINE has no mapping, so this is scoped per-machine
-# rather than added unconditionally (which would fail those boards' builds
-# with "nothing provides instrumentation" via COMPATIBLE_MACHINE).
-IMAGE_INSTALL:append:raspberrypi4-64 = " instrumentation"
-IMAGE_INSTALL:append:raspberrypi5 = " instrumentation"
-# T-P06 (A07): CM5 ships Instrumentation too — the recipe's
-# COMPATIBLE_MACHINE now covers raspberrypi-cm5-io-board with the cm5
-# descriptor set (INSTR_BOARD=cm5), same BCM2712 peripheral set as the Pi 5.
-IMAGE_INSTALL:append:raspberrypi-cm5-io-board = " instrumentation"
+# Instrumentation (per-machine, covers raspberrypi4-64/raspberrypi5/CM5) is
+# added by acadia-image-production.
 
 # gRPC + Protobuf (NO compiler on device — M5)
 # Provided via packagegroup-acadia-middleware (feature.txt §6: "Middleware
@@ -205,7 +193,9 @@ ACADIA_DEBUG_PACKAGES:append = "${@' openocd gdbserver perf trace-cmd valgrind' 
 # OS-028: acadia-client (the IV&V device agent) is now installed in the image
 # together with acadia-data-init (first-boot data provisioning) and a pinned
 # HAL sibling SRCREV so the client's develop adapters build reproducibly.
-IMAGE_INSTALL:append = " acadia-hal acadia-services acadia-device-identity acadia-boot-integrity acadia-client acadia-data-init"
+# Validation-only software; acadia-image-production sets this empty.
+ACADIA_VALIDATION_PACKAGES ?= "acadia-client"
+IMAGE_INSTALL:append = " acadia-hal acadia-services acadia-device-identity acadia-boot-integrity ${ACADIA_VALIDATION_PACKAGES} acadia-data-init"
 IMAGE_INSTALL:append = "${ACADIA_DEBUG_PACKAGES}"
 
 # Target debugging and profiling (feature.txt §6). tools-debug pulls in
