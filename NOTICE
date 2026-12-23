@@ -2,7 +2,8 @@ meta-acadia
 Copyright (c) 2026 SoCcentric
 
 The recipes, configuration and metadata in this layer are licensed under the
-MIT License (see LICENSE).
+GNU AGPL-3.0-only (see LICENSE). For closed-source products, contact
+info@soccentric.com for a production license.
 
 Patch files (*.patch, *.diff) are derived from the upstream projects they
 modify and remain under the license of those upstream projects. Software that

@@ -2,8 +2,8 @@
 # Clone the repo, run CMake, install the binaries and system files it ships.
 SUMMARY = "Acadia Instrumentation on-device management and observability suite"
 HOMEPAGE = "https://soccentric.example/instrumentation"
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 PV = "1.0.0+git${SRCPV}"
 SRC_URI = "git://github.com/soccentric-acadia/Acadia-Instrumentation.git;protocol=https;branch=master"
@@ -25,7 +25,7 @@ SRC_URI = "git://github.com/soccentric-acadia/Acadia-Instrumentation.git;protoco
 # T-P04: bumped to develop HEAD for the webconfigd.service.d/instr-socket.conf
 # drop-in (SB-4 socket access) — this rev also carries StreamDeviceData, which
 # closes the pinned-rev gap called out by SB-4/T-P05 for the telemetry path.
-INSTR_SRCREV ?= "90ed6f8c5230439f0cc331e67c8f380572a19d94"
+INSTR_SRCREV ?= "b1e000ee70bc19d07ef23df592ddd042e215562d"
 SRCREV = "${INSTR_SRCREV}"
 S = "${WORKDIR}/git"
 

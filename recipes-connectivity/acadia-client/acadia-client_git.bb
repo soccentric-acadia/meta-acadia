@@ -2,8 +2,8 @@ SUMMARY = "Acadia Client daemon — gRPC client for the Acadia IV&V server"
 DESCRIPTION = "C++ daemon that connects to an external Acadia server via gRPC, \
                runs hardware validation tests using Acadia-HAL, and reports results."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-Client"
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 # Follow the upstream repository's develop branch (same policy as webconfigd).
 # develop carries the Yocto-ready CMake logic: it prefers an installed
@@ -28,12 +28,12 @@ SRC_URI = " \
 # (statement-use-after-free fixes, watchdog join, per-process test spools).
 # OS-072: 6bf0411 fixes the fmt formatting of std::atomic / toml::key that
 # broke the aarch64 cross-compile.
-SRCREV_client = "3d984bd8ff801e8d91ce3c644e9e3b574398147d"
+SRCREV_client = "1a53fa454fddf3256c45dfb4e0dcdb3afb32bd78"
 #
 # The embedded HAL sibling pins the SAME Acadia-HAL revision as
 # acadia-hal_git.bb (T-P05: one HAL revision per build) — develop HEAD,
 # which now exists as a standalone recipe pin too (OS-034 resolved).
-SRCREV_hal = "839b1ea3883c8057bdc4d1e2fa96d65eee55d2ac"
+SRCREV_hal = "2273d0d4615bce9c95ada9e176af8950348a2e59"
 
 # Required when multiple SCM fetchers are used (client + embedded HAL).
 SRCREV_FORMAT = "client_hal"

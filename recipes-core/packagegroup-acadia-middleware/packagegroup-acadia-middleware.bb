@@ -6,8 +6,8 @@ DESCRIPTION = "Meta-package pulling in the gRPC/Protobuf middleware stack \
                across every per-industry Acadia image (feature.txt §6: \
                'Middleware package group support')."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-OS"
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 # Machine-specific: this packagegroup pulls in protobuf/grpc which are
 # auto-renamed to SONAME-based names (libprotobuf25.8.0). An allarch

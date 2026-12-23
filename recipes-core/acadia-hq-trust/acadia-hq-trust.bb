@@ -4,8 +4,8 @@ from files named at build time (local.conf / kas: ACADIA_HQ_CA_FILE, \
 ACADIA_HQ_CONFIG_PUBKEY_FILE). Either may be left unset: devices can be \
 provisioned on first use instead (WebConfig Provisioning page), and a \
 device-provisioned file on /pst always takes precedence over these."
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 ACADIA_HQ_CA_FILE ??= ""
 ACADIA_HQ_CONFIG_PUBKEY_FILE ??= ""

@@ -1,12 +1,12 @@
 SUMMARY = "Acadia Hardware Abstraction Layer"
 DESCRIPTION = "HAL library for the Acadia platform, providing hardware abstraction interfaces."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-HAL"
-LICENSE = "MIT"
-# Upstream is MIT-licensed; BitBake uses the common MIT license text.  BitBake
+LICENSE = "AGPL-3.0-only"
+# Upstream is AGPL-3.0-only; BitBake uses the common AGPL license text.  BitBake
 # requires a LIC_FILES_CHKSUM entry (issue #34).  We point at the
 # recipe file itself, which is always present, and use a literal
 # md5.
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 SRC_URI = " \
     git://github.com/soccentric-acadia/Acadia-HAL.git;protocol=https;branch=master \
@@ -16,7 +16,7 @@ SRC_URI = " \
 # (7184d94) predates the client-facing adapters the embedded-HAL sibling
 # already used and most verdict-integrity fixes (OS-034). Same rev as
 # acadia-client_git.bb's SRCREV_hal so exactly one HAL revision forms a build.
-SRCREV = "839b1ea3883c8057bdc4d1e2fa96d65eee55d2ac"
+SRCREV = "2273d0d4615bce9c95ada9e176af8950348a2e59"
 
 PV = "1.0+git${SRCPV}"
 S = "${WORKDIR}/git"

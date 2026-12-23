@@ -1,8 +1,8 @@
 SUMMARY = "Acadia robotics and hardware integration package group"
 DESCRIPTION = "Hardware abstraction, middleware, camera and video pipelines, buses, sensors, audio, and diagnostics for Acadia robotics deployments."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-OS"
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 inherit packagegroup
 

@@ -2,7 +2,7 @@ SUMMARY = "Acadia OS — production image for Raspberry Pi 5"
 DESCRIPTION = "Full image with A/B OTA, gRPC/Protobuf, Acadia-HAL, \
                Acadia-Client daemon, and hardware interface tooling."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-OS"
-LICENSE = "MIT"
+LICENSE = "AGPL-3.0-only"
 
 # Base on core-image-full-cmdline (provides bash, sshd-openssh,
 # package-management, base IMAGE_INSTALL framework).  The previous

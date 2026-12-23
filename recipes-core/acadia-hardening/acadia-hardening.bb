@@ -2,8 +2,8 @@ SUMMARY = "Acadia production hardening baseline (T-P14)"
 DESCRIPTION = "Default-deny nftables baseline (F01/OS-014), the sudo policy \
 drop-in (OS-013) and the production console policy documentation (F04). \
 The WebConfig firewall applier manages its own separate table."
-LICENSE     = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+LICENSE     = "AGPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/AGPL-3.0-only;md5=73f1eb20517c55bf9493b7dd6e480788"
 
 SRC_URI = " \
     file://acadia-default.nft \

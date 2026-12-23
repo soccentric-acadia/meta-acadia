@@ -1,6 +1,8 @@
 SUMMARY = "SoCcentric on-device WebConfig daemon and UI"
 DESCRIPTION = "Fetches, builds, and installs the WebConfig daemon, frontend, schemas, and Acadia board manifest."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-Configuration"
+# The pinned revision is the last Rust release, which is MIT. Later revisions of
+# Acadia-Configuration are AGPL-3.0-only: update both lines when moving the pin.
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 

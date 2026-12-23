@@ -1,6 +1,6 @@
 SUMMARY = "Acadia OS production image"
 DESCRIPTION = "Acadia platform base with HAL, WebConfig and Instrumentation (where the board supports it). No validation client."
-LICENSE = "MIT"
+LICENSE = "AGPL-3.0-only"
 
 ACADIA_VALIDATION_PACKAGES = ""
 

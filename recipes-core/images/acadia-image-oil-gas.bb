@@ -1,6 +1,6 @@
 SUMMARY = "Acadia Oil & Gas image"
 DESCRIPTION = "Acadia production image for oil and gas edge systems with networking, hardware integration, diagnostics, and middleware."
-LICENSE = "MIT"
+LICENSE = "AGPL-3.0-only"
 
 require ${THISDIR}/acadia-image.bb
 
