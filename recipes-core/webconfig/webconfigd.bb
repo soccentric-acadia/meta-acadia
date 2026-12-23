@@ -1,4 +1,4 @@
-SUMMARY = "SoCcentric on-device WebConfig daemon and UI"
+SUMMARY = "SOCCENTRIC on-device WebConfig daemon and UI"
 DESCRIPTION = "Fetches, builds, and installs the WebConfig daemon, frontend, schemas, and Acadia board manifest."
 HOMEPAGE = "https://github.com/soccentric-acadia/Acadia-Configuration"
 # The pinned revision is the last Rust release, which is MIT. Later revisions of
