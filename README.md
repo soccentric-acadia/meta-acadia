@@ -1,18 +1,21 @@
 # meta-acadia
 
-Yocto layer for **Acadia** (Raspberry Pi 5), part of the open-source Acadia platform from [SOCCENTRIC](https://soccentric.com).
+## Overview
 
-It is used by [Acadia-OS](https://github.com/soccentric-acadia/Acadia-OS), which holds the kas configuration that builds a full image.
+meta-acadia is the Yocto layer for Acadia on Raspberry Pi 5. It contains the image recipes, system services, SWUpdate configuration and partition layout.
 
-## Contributing
+## How it fits
 
-Open pull requests against `develop`. See the [contributing guide](https://github.com/soccentric-acadia/.github/blob/main/CONTRIBUTING.md).
+![How meta-acadia fits in](docs/diagrams/system.drawio.svg)
+
+Acadia-OS pulls this layer in through kas. Its recipes build Acadia-HAL, Acadia-Client, Acadia-Configuration and Acadia-Instrumentation.
+
+## Getting started
+
+See [Getting started](docs/getting-started.md).
+
+More detail: [overview](docs/overview.md).
 
 ## License
 
-Dual licensed.
-
-- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
-- **Production license:** for products that keep their source closed, contact info@soccentric.com.
-
-Third-party code in this repository keeps its own license.
+Dual licensed: AGPL-3.0-only (see [LICENSE](LICENSE)), or a production license for closed-source products (contact info@soccentric.com). Third-party code keeps its own license.
