@@ -43,4 +43,27 @@ cat "${IDENTITY_FILE}" > "${temporary}"
 chmod 0640 "${temporary}"
 mv -f "${temporary}" "${COMPAT_IDENTITY_FILE}"
 
+# IVV-011: per-device HalService auth token (shared by PySDK/SDK callers).
+# Generated once and kept on the persistent pst partition; the runtime copy is
+# a mirror like device-id.
+TOKEN_DIR=${ROOT}/pst/acadia
+TOKEN_FILE=${TOKEN_DIR}/hal-service-token
+COMPAT_TOKEN_FILE=${COMPAT_IDENTITY_DIR}/hal-service-token
+mkdir -p "${TOKEN_DIR}"
+chmod 0750 "${TOKEN_DIR}"
+if [ ! -s "${TOKEN_FILE}" ]; then
+    temporary="${TOKEN_FILE}.new"
+    if command -v openssl >/dev/null 2>&1; then
+        openssl rand -hex 32 > "${temporary}"
+    else
+        (cat /proc/sys/kernel/random/uuid; cat /proc/sys/kernel/random/uuid) > "${temporary}"
+    fi
+    chmod 0600 "${temporary}"
+    mv -f "${temporary}" "${TOKEN_FILE}"
+fi
+temporary="${COMPAT_TOKEN_FILE}.new"
+cat "${TOKEN_FILE}" > "${temporary}"
+chmod 0640 "${temporary}"
+mv -f "${temporary}" "${COMPAT_TOKEN_FILE}"
+
 logger -t acadia-device-identity "device identity initialized" || true

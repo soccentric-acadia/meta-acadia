@@ -28,12 +28,12 @@ SRC_URI = " \
 # (statement-use-after-free fixes, watchdog join, per-process test spools).
 # OS-072: 6bf0411 fixes the fmt formatting of std::atomic / toml::key that
 # broke the aarch64 cross-compile.
-SRCREV_client = "1a53fa454fddf3256c45dfb4e0dcdb3afb32bd78"
+SRCREV_client = "0f102e5e646eb485fe97883c2f9b2d99a6d5fb17"
 #
 # The embedded HAL sibling pins the SAME Acadia-HAL revision as
 # acadia-hal_git.bb (T-P05: one HAL revision per build) — develop HEAD,
 # which now exists as a standalone recipe pin too (OS-034 resolved).
-SRCREV_hal = "2273d0d4615bce9c95ada9e176af8950348a2e59"
+SRCREV_hal = "5a0ef6426fe906a132f67f3a33a8efca67d130ab"
 
 # Required when multiple SCM fetchers are used (client + embedded HAL).
 SRCREV_FORMAT = "client_hal"
@@ -108,6 +108,16 @@ do_install:append() {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/acadia-client.service \
                     ${D}${systemd_system_unitdir}/acadia-client.service
+
+    # IVV-002/049: ship the HAL module registry so the daemon's default
+    # modules_yaml_path (/etc/acadia/modules.yaml) resolves in the image.
+    install -d ${D}${sysconfdir}/acadia
+    if [ -f "${WORKDIR}/Acadia-HAL/protos/registry/modules.yaml" ]; then
+        install -m 0644 "${WORKDIR}/Acadia-HAL/protos/registry/modules.yaml" \
+                        ${D}${sysconfdir}/acadia/modules.yaml
+    else
+        bbfatal "acadia-client: modules.yaml missing from the embedded HAL sibling"
+    fi
 }
 
-FILES:${PN} += "${systemd_system_unitdir}/acadia-client.service"
+FILES:${PN} += "${systemd_system_unitdir}/acadia-client.service ${sysconfdir}/acadia/modules.yaml"

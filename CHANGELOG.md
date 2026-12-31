@@ -5,6 +5,8 @@ Notable changes to this repository, newest first.
 ## Unreleased
 
 - Add the proprietary license notice, contributing guide, security policy and this changelog.
+- acadia-client: install /etc/acadia/modules.yaml; bump Client/HAL SRCREVs to current master (IVV-001, IVV-002, IVV-003, IVV-049)
+- acadia-device-identity: generate per-device hal-service-token (IVV-011)
 
 ## 2026-12-27
 
