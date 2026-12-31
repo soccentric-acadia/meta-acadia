@@ -10,7 +10,7 @@ SRC_URI = "git://github.com/soccentric-acadia/Acadia-Configuration.git;protocol=
 # C++17/Drogon baseline with the restored AgentLink client, pairing routes
 # (/api/v1/pairing) and the signed config bridge (hq_bridge). Bump deliberately
 # on release; keep comments on their own line (BitBake cannot parse trailing #).
-SRCREV = "9ff9c02618de15b35203710398c098e94b7e6563"
+SRCREV = "9715c423a8a06509ac37756332b622608e450fbd"
 S = "${WORKDIR}/git"
 B = "${S}"
 
