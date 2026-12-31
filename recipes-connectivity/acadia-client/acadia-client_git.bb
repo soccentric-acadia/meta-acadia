@@ -28,12 +28,12 @@ SRC_URI = " \
 # (statement-use-after-free fixes, watchdog join, per-process test spools).
 # OS-072: 6bf0411 fixes the fmt formatting of std::atomic / toml::key that
 # broke the aarch64 cross-compile.
-SRCREV_client = "b792f16fe2e439afeec25e8faf358fbd517b7f63"
+SRCREV_client = "99f70edcdc22a97bf96f39d2e5de8eb85c85b5f5"
 #
 # The embedded HAL sibling pins the SAME Acadia-HAL revision as
 # acadia-hal_git.bb (T-P05: one HAL revision per build) — develop HEAD,
 # which now exists as a standalone recipe pin too (OS-034 resolved).
-SRCREV_hal = "22afc902331c659d47502acf43bfc76725a32545"
+SRCREV_hal = "b87041e06f96fa5e5f375785a8a8ccdac656cf1e"
 
 # Required when multiple SCM fetchers are used (client + embedded HAL).
 SRCREV_FORMAT = "client_hal"
