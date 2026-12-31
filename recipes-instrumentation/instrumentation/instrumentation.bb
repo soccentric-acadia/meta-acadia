@@ -25,7 +25,7 @@ SRC_URI = "git://github.com/soccentric-acadia/Acadia-Instrumentation.git;protoco
 # T-P04: bumped to develop HEAD for the webconfigd.service.d/instr-socket.conf
 # drop-in (SB-4 socket access) — this rev also carries StreamDeviceData, which
 # closes the pinned-rev gap called out by SB-4/T-P05 for the telemetry path.
-INSTR_SRCREV ?= "b1e000ee70bc19d07ef23df592ddd042e215562d"
+INSTR_SRCREV ?= "8c148132951fa22e44e76dec06256f3514554a50"
 SRCREV = "${INSTR_SRCREV}"
 S = "${WORKDIR}/git"
 
