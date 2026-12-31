@@ -16,7 +16,7 @@ SRC_URI = " \
 # (7184d94) predates the client-facing adapters the embedded-HAL sibling
 # already used and most verdict-integrity fixes (OS-034). Same rev as
 # acadia-client_git.bb's SRCREV_hal so exactly one HAL revision forms a build.
-SRCREV = "5a0ef6426fe906a132f67f3a33a8efca67d130ab"
+SRCREV = "22afc902331c659d47502acf43bfc76725a32545"
 
 PV = "1.0+git${SRCPV}"
 S = "${WORKDIR}/git"
